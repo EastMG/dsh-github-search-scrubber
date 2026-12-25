@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/EastMG/dsh-github-search-scrubber.git"
+    "url": "git+https://github.com/EastMG/dsh-github-search-scrubber.git"
   },
   "bugs": {
     "url": "https://github.com/EastMG/dsh-github-search-scrubber/issues"
