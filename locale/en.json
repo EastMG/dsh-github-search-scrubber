@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GitHub search scrubber",
+    "description": "Filters high-confidence, unrelated political or sensitive content from GitHub search and fetch results before they reach the agent context.",
+    "detail": "docs/DETAIL.md"
+  }
+}

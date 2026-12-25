@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GitHub 搜索结果过滤",
+    "description": "在 GitHub 搜索和抓取结果进入 Agent 上下文前，过滤高置信度的无关政治或敏感内容。",
+    "detail": "docs/DETAIL.md"
+  }
+}
