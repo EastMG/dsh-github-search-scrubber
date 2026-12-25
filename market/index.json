@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "title": {
+    "en": "EastMG community plugins",
+    "zh-CN": "EastMG 社区插件"
+  },
+  "description": {
+    "en": "Community plugin index for DeepSeek Harness bundles maintained by EastMG.",
+    "zh-CN": "EastMG 维护的 DeepSeek Harness 社区插件索引。"
+  },
+  "metadata": {
+    "categories": {
+      "developer-tools": {
+        "title": {
+          "en": "Developer tools",
+          "zh-CN": "开发工具"
+        }
+      }
+    },
+    "labels": {
+      "github": {
+        "title": {
+          "en": "GitHub",
+          "zh-CN": "GitHub"
+        }
+      },
+      "filtering": {
+        "title": {
+          "en": "Filtering",
+          "zh-CN": "过滤"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-github-search-scrubber",
+      "title": {
+        "en": "GitHub search scrubber",
+        "zh-CN": "GitHub 搜索结果过滤"
+      },
+      "description": {
+        "en": "Filters unrelated political or sensitive content from GitHub search and fetch results before they reach the Agent context.",
+        "zh-CN": "在 GitHub 搜索和抓取结果进入 Agent 上下文前，过滤无关政治或敏感内容。"
+      },
+      "icon": "https://raw.githubusercontent.com/EastMG/dsh-github-search-scrubber/main/icon.svg",
+      "author": "EastMG",
+      "homepage": "https://github.com/EastMG/dsh-github-search-scrubber#readme",
+      "repository": {
+        "url": "https://github.com/EastMG/dsh-github-search-scrubber"
+      },
+      "metadata": {
+        "category": "developer-tools",
+        "keywords": [
+          "deepseek-harness",
+          "dsh",
+          "github",
+          "search-filter",
+          "cordis-plugin"
+        ],
+        "labels": ["github", "filtering"],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1798226091,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    }
+  ]
+}

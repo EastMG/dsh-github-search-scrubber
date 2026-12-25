@@ -1,6 +1,6 @@
 {
-  "name": "@local/github-search-scrubber",
-  "version": "0.1.0",
+  "name": "dsh-github-search-scrubber",
+  "version": "0.1.1",
   "private": false,
   "description": "A DeepSeek Harness Host plugin that filters unrelated political or sensitive content from GitHub search results.",
   "license": "MIT",
@@ -19,6 +19,9 @@
     "search-filter",
     "cordis-plugin"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "engines": {
     "dsh": "^0.3.0-rc.3"
@@ -29,6 +32,8 @@
     "./icon": "./icon.svg"
   },
   "files": [
+    "README.md",
+    "README_EN.md",
     "index.js",
     "cordis.patch.yml",
     "locale/*.json",

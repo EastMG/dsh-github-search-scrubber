@@ -1,4 +1,4 @@
 - insert:
     - id: github-search-scrubber
-      name: '@local/github-search-scrubber'
+      name: 'dsh-github-search-scrubber'
       config: {}
