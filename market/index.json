@@ -67,9 +67,7 @@
           "version": "0.1.1",
           "publishTimestamp": 1798226091,
           "source": {
-            "type": "git",
-            "url": "https://github.com/EastMG/dsh-github-search-scrubber",
-            "commit": "f23da75b29ba917362a8039c6a31b61f485b8728"
+            "type": "npm"
           },
           "engines": {
             "dsh": "^0.3.0-rc.3"
