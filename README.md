@@ -41,12 +41,6 @@ node --check index.js
 
 Host 使用 `tools/post-execute` 钩子，在结果进入 Agent 下一步之前替换标准化工具结果。
 
-## 插件市场索引
-
-本仓库同时提供一个可配置到 DSH 插件市场的索引：
-
-`https://raw.githubusercontent.com/EastMG/dsh-github-search-scrubber/main/market/index.json`
-
 ## 许可证
 
 MIT，详见 [LICENSE](LICENSE)。

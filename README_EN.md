@@ -41,12 +41,6 @@ node --check index.js
 
 The Host hook is `tools/post-execute`; it replaces the normalized result before the next Agent step sees it.
 
-## Plugin market index
-
-This repository also contains a DSH plugin-market index:
-
-`https://raw.githubusercontent.com/EastMG/dsh-github-search-scrubber/main/market/index.json`
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
