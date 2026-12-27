@@ -14,12 +14,13 @@ A small Host plugin for [DeepSeek Harness](https://github.com/deepseek-ai/DeepSe
   `【已过滤 N 条与当前查询无关的政治或敏感内容，剩余 X 条结果】`
 
 - Leaves ordinary web searches and unrelated GitHub searches unchanged.
+- After filtering, treats the result as final for the turn and blocks alternative search, Agent Reach, MCP, shell, PowerShell, or browser retry paths.
 
 ## What it does not do
 
 - It is not a network proxy or a provider-side blacklist.
 - It cannot prevent the remote search provider from generating the original response.
-- It does not inspect Agent Reach or unrelated MCP tools.
+- It does not inspect raw results produced inside Agent Reach or unrelated MCP tools; it does stop those paths from being used as fallbacks after a filtered result in the same turn.
 - The marker list is intentionally conservative: subtle political content may be missed, and rare false positives are possible.
 
 ## Install from a local checkout
