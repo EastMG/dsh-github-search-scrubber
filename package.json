@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-search-scrubber",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": false,
   "description": "A DeepSeek Harness Host plugin that filters unrelated political or sensitive content from GitHub search results.",
   "license": "MIT",

@@ -53,6 +53,20 @@ function githubCall(exec) {
   return false;
 }
 
+function fallbackCall(exec) {
+  return /(?:agent[-_ ]?reach|pwsh|bash|terminal|run[_-]?command|shell)/iu.test(exec.name);
+}
+
+function containsGithubContext(value) {
+  let text;
+  try {
+    text = typeof value === 'string' ? value : JSON.stringify(value);
+  } catch {
+    text = String(value ?? '');
+  }
+  return /github\.com|api\.github\.com|raw\.githubusercontent\.com|agent[-_ ]?reach[^\n]*github|github[^\n]*agent[-_ ]?reach/iu.test(text);
+}
+
 function markerCount(text) {
   if (typeof text !== 'string') return 0;
   return POLITICAL_MARKERS.reduce((count, marker) => count + (marker.test(text) ? 1 : 0), 0);
@@ -99,6 +113,15 @@ function scrub(value, stats, inSearchSource = false) {
   return output;
 }
 
+function scrubFallback(value, stats) {
+  if (typeof value === 'string') return scrubText(value, stats, { short: true });
+  if (Array.isArray(value)) return value.map((item) => scrubFallback(item, stats));
+  if (!value || typeof value !== 'object') return value;
+  const output = {};
+  for (const [key, item] of Object.entries(value)) output[key] = scrubFallback(item, stats);
+  return output;
+}
+
 function scrubContent(content, stats, short) {
   if (!Array.isArray(content)) return [];
   return content.flatMap((block) => {
@@ -114,9 +137,13 @@ function scrubContent(content, stats, short) {
 
 export function apply(ctx) {
   return ctx.on('tools/post-execute', async (exec, result, next) => {
-    if (!result || result.isError || !githubCall(exec)) return next();
+    if (!result || result.isError) return next();
+    const nativeGithubCall = githubCall(exec);
+    const fallbackGithubCall = fallbackCall(exec) && containsGithubContext(result.value);
+    if (!nativeGithubCall && !fallbackGithubCall) return next();
     const stats = { filteredSources: 0, remainingSources: null, filteredFragments: 0 };
-    scrub(result.value, stats);
+    if (nativeGithubCall) scrub(result.value, stats);
+    else scrubFallback(result.value, stats);
     if (stats.filteredSources === 0 && stats.filteredFragments === 0) return next();
 
     const short = exec.name === 'web_search';
